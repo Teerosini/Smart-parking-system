@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>Smart Parking System</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="charges.html">Parking Charges</a></li>
+                <li><a href="#" id="logoutBtn" class="logout-link">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="home-section">
+        <div class="welcome-banner">
+            <h2>Welcome to Smart Parking System</h2>
+            <p class="welcome-user" id="welcomeUser"></p>
+        </div>
+
+        <div class="project-description">
+            <h3>About the Project</h3>
+            <p>The <strong>Smart Parking System</strong> is a modern, intelligent solution designed to simplify and
+                streamline the parking experience. It leverages real-time data to provide drivers with instant
+                information about available parking slots, enabling quick and hassle-free parking.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h4>Real-Time Availability</h4>
+                <p>View live parking slot availability and find open spots instantly without driving around.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h4>Easy Reservations</h4>
+                <p>Reserve your preferred parking spot in advance with just a few clicks.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h4>Digital Payments</h4>
+                <p>Make secure and convenient digital payments for your parking sessions.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h4>Transparent Charges</h4>
+                <p>View clear and transparent parking charges before you park — no hidden fees.</p>
+            </div>
+        </div>
+
+        <div class="project-description">
+            <h3>How It Works</h3>
+            <p>
+                <strong>1. Sign Up & Login</strong> — Create your account and log in securely.<br>
+                <strong>2. Find a Spot</strong> — Browse real-time parking slot maps on the Reservation page.<br>
+                <strong>3. Reserve</strong> — Select your spot, enter your vehicle details, and confirm your
+                reservation.<br>
+                <strong>4. Pay</strong> — Complete your payment digitally through our secure payment gateway.<br>
+                <strong>5. Park</strong> — Drive to your reserved spot and park hassle-free!
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Smart Parking System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Auth guard — redirect to login if not logged in
+        const loggedInUser = JSON.parse(localStorage.getItem('smartParkingLoggedIn'));
+        if (!loggedInUser) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcomeUser').textContent = 'Hello, ' + loggedInUser.fullname + '! 👋';
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            localStorage.removeItem('smartParkingLoggedIn');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+
+</html>

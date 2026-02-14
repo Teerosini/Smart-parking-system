@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Payment - Smart Parking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        #qrCode {
+            margin: 20px auto;
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        #qrCode img {
+            display: block;
+        }
+
+        #saveImageLink {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #saveImageLink:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>Smart Parking System</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="charges.html">Parking Charges</a></li>
+                <li><a href="payment.html">Payment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section class="payment-section">
+            <h2>Online Payment</h2>
+            <p>Scan the QR code below to complete your payment:</p>
+
+            <div id="qrCode">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=smartparking@upi%26pn=SmartParkingSystem%26am=100%26cu=INR"
+                    alt="QR Code for Payment" width="200" height="200">
+            </div>
+
+            <p><a id="saveImageLink"
+                    href="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=smartparking@upi%26pn=SmartParkingSystem%26am=100%26cu=INR"
+                    download="QR-Code.png">Save QR Code</a></p>
+
+            <p>Once payment is completed, click the button below:</p>
+            <button id="confirmPaymentBtn">Confirm Payment</button>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Smart Parking System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('confirmPaymentBtn').addEventListener('click', function () {
+            alert('Payment confirmation received. Thank you!');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

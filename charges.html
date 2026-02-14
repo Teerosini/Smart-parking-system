@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Charges - Smart Parking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .payment-btn-container {
+            text-align: center;
+            margin: 30px 20px;
+        }
+
+        .payment-btn {
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, #43A047, #1B5E20);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>Smart Parking System</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="charges.html">Parking Charges</a></li>
+                <li><a href="payment.html">Payment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section class="charges-section">
+            <h2>Parking Charges</h2>
+            <p>Hourly Rate: Rs10 per hour</p>
+            <p>Daily Rate: Rs100 per day</p>
+        </section>
+
+        <div class="payment-btn-container">
+            <button class="payment-btn" onclick="window.location.href='payment.html'">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Smart Parking System. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
